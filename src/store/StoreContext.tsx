@@ -9,6 +9,7 @@ interface StoreContextType {
   reviews: Review[];
   recentlyViewed: number[];
   darkMode: boolean;
+  toast: string | null;
   addToCart: (product: Product, quantity?: number, variantId?: string) => void;
   removeFromCart: (productId: number) => void;
   updateCartQuantity: (productId: number, quantity: number) => void;
@@ -21,6 +22,7 @@ interface StoreContextType {
   getProductReviews: (productId: number) => Review[];
   addToRecentlyViewed: (productId: number) => void;
   toggleDarkMode: () => void;
+  showToast: (message: string) => void;
   cartTotal: number;
   cartCount: number;
 }
@@ -64,12 +66,19 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     return saved ? JSON.parse(saved) : false;
   });
 
+  const [toast, setToast] = useState<string | null>(null);
+
   useEffect(() => { localStorage.setItem('arihant_cart', JSON.stringify(cart)); }, [cart]);
   useEffect(() => { localStorage.setItem('arihant_wishlist', JSON.stringify(wishlist)); }, [wishlist]);
   useEffect(() => { localStorage.setItem('arihant_orders', JSON.stringify(orders)); }, [orders]);
   useEffect(() => { localStorage.setItem('arihant_reviews', JSON.stringify(reviews)); }, [reviews]);
   useEffect(() => { localStorage.setItem('arihant_recent', JSON.stringify(recentlyViewed)); }, [recentlyViewed]);
   useEffect(() => { localStorage.setItem('arihant_darkmode', JSON.stringify(darkMode)); }, [darkMode]);
+
+  const showToast = (message: string) => {
+    setToast(message);
+    setTimeout(() => setToast(null), 3000);
+  };
 
   const addToCart = (product: Product, quantity = 1, variantId?: string) => {
     setCart(prev => {
@@ -149,11 +158,11 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   return (
     <StoreContext.Provider value={{
-      cart, wishlist, orders, reviews, recentlyViewed, darkMode,
+      cart, wishlist, orders, reviews, recentlyViewed, darkMode, toast,
       addToCart, removeFromCart, updateCartQuantity, clearCart,
       addToWishlist, removeFromWishlist, isInWishlist,
       placeOrder, addReview, getProductReviews,
-      addToRecentlyViewed, toggleDarkMode,
+      addToRecentlyViewed, toggleDarkMode, showToast,
       cartTotal, cartCount
     }}>
       {children}
