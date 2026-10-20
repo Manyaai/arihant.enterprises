@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { useState, useEffect } from 'react';
 import { StoreProvider, useStore } from './store/StoreContext';
 import { Route } from './types';
@@ -10,12 +10,26 @@ import ProductPage from './components/ProductPage';
 import CartPage from './components/CartPage';
 import CheckoutPage from './components/CheckoutPage';
 import OrderSuccessPage from './components/OrderSuccessPage';
-import TrackOrderPage from './components/TrackOrderPage';
-import WishlistPage from './components/WishlistPage';
-import AboutPage from './components/AboutPage';
-import ContactPage from './components/ContactPage';
-import FAQPage from './components/FAQPage';
-import AdminPanel from './components/AdminPanel';
+import BottomNav from './components/BottomNav';
+
+// Lazy load less critical pages for better performance
+const TrackOrderPage = lazy(() => import('./components/TrackOrderPage'));
+const WishlistPage = lazy(() => import('./components/WishlistPage'));
+const AboutPage = lazy(() => import('./components/AboutPage'));
+const ContactPage = lazy(() => import('./components/ContactPage'));
+const FAQPage = lazy(() => import('./components/FAQPage'));
+const AdminPanel = lazy(() => import('./components/AdminPanel'));
+const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
+
+// Loading fallback component
+const LoadingFallback = () => (
+  <div className="min-h-screen bg-[#FAF7F2] dark:bg-gray-900 flex items-center justify-center">
+    <div className="text-center">
+      <div className="w-16 h-16 border-4 border-[#E8C9A0] border-t-[#8B6F47] rounded-full animate-spin mx-auto mb-4"></div>
+      <p className="text-[#6B5437] dark:text-gray-400">Loading...</p>
+    </div>
+  </div>
+);
 
 // Router Hook
 const useRouter = () => {
@@ -34,7 +48,8 @@ const useRouter = () => {
       case 'contact': return { page: 'contact' };
       case 'faq': return { page: 'faq' };
       case 'admin': return { page: 'admin' };
-      default: return { page: 'home' };
+      case 'not-found': return { page: 'not-found' };
+      default: return { page: 'not-found' };
     }
   });
 
@@ -52,6 +67,7 @@ const useRouter = () => {
       case 'contact': hash = '#contact'; break;
       case 'faq': hash = '#faq'; break;
       case 'admin': hash = '#admin'; break;
+      case 'not-found': hash = '#not-found'; break;
     }
     window.location.hash = hash;
     setRoute(newRoute);
@@ -67,12 +83,25 @@ const AppContent: React.FC = () => {
 
   const showHeader = route.page !== 'admin';
   const showFooter = route.page !== 'admin' && route.page !== 'checkout' && route.page !== 'order-success';
+  const showBottomNav = route.page !== 'admin' && route.page !== 'checkout' && route.page !== 'order-success';
 
   return (
     <div className={`min-h-screen ${darkMode ? 'dark bg-gray-900' : 'bg-[#FAF7F2]'}`}>
+      {/* Skip to main content link for accessibility */}
+      <a 
+        href="#main-content" 
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#8B6F47] focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+      
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-black dark:bg-white text-white dark:text-black px-6 py-3 rounded-full shadow-xl text-sm font-semibold animate-fade-in">
+        <div 
+          className="fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-black dark:bg-white text-white dark:text-black px-6 py-3 rounded-full shadow-xl text-sm font-semibold animate-fade-in"
+          role="alert"
+          aria-live="polite"
+        >
           {toast}
         </div>
       )}
@@ -85,14 +114,21 @@ const AppContent: React.FC = () => {
       {route.page === 'cart' && <CartPage navigate={navigate} />}
       {route.page === 'checkout' && <CheckoutPage navigate={navigate} />}
       {route.page === 'order-success' && <OrderSuccessPage orderId={route.orderId} navigate={navigate} />}
-      {route.page === 'track' && <TrackOrderPage navigate={navigate} />}
-      {route.page === 'wishlist' && <WishlistPage navigate={navigate} />}
-      {route.page === 'about' && <AboutPage />}
-      {route.page === 'contact' && <ContactPage />}
-      {route.page === 'faq' && <FAQPage />}
-      {route.page === 'admin' && <AdminPanel navigate={navigate} />}
+      
+      <main id="main-content">
+        <Suspense fallback={<LoadingFallback />}>
+          {route.page === 'track' && <TrackOrderPage navigate={navigate} />}
+          {route.page === 'wishlist' && <WishlistPage navigate={navigate} />}
+          {route.page === 'about' && <AboutPage />}
+          {route.page === 'contact' && <ContactPage />}
+          {route.page === 'faq' && <FAQPage />}
+          {route.page === 'admin' && <AdminPanel navigate={navigate} />}
+          {route.page === 'not-found' && <NotFoundPage navigate={navigate} />}
+        </Suspense>
+      </main>
 
       {showFooter && <Footer navigate={navigate} />}
+      {showBottomNav && <BottomNav navigate={navigate} currentRoute={route} />}
     </div>
   );
 };

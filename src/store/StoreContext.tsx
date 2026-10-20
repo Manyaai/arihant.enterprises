@@ -36,44 +36,64 @@ export const useStore = () => {
 };
 
 export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem('arihant_cart');
-    return saved ? JSON.parse(saved) : [];
-  });
+  // Safe localStorage getter with error handling
+  const safeGetItem = <T,>(key: string, defaultValue: T): T => {
+    try {
+      const saved = localStorage.getItem(key);
+      return saved ? JSON.parse(saved) : defaultValue;
+    } catch (error) {
+      console.warn(`Failed to load ${key} from localStorage:`, error);
+      return defaultValue;
+    }
+  };
 
-  const [wishlist, setWishlist] = useState<WishlistItem[]>(() => {
-    const saved = localStorage.getItem('arihant_wishlist');
-    return saved ? JSON.parse(saved) : [];
-  });
-
-  const [orders, setOrders] = useState<Order[]>(() => {
-    const saved = localStorage.getItem('arihant_orders');
-    return saved ? JSON.parse(saved) : [];
-  });
-
-  const [reviews, setReviews] = useState<Review[]>(() => {
-    const saved = localStorage.getItem('arihant_reviews');
-    return saved ? JSON.parse(saved) : [];
-  });
-
-  const [recentlyViewed, setRecentlyViewed] = useState<number[]>(() => {
-    const saved = localStorage.getItem('arihant_recent');
-    return saved ? JSON.parse(saved) : [];
-  });
-
-  const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('arihant_darkmode');
-    return saved ? JSON.parse(saved) : false;
-  });
+  const [cart, setCart] = useState<CartItem[]>(() => safeGetItem('arihant_cart', []));
+  const [wishlist, setWishlist] = useState<WishlistItem[]>(() => safeGetItem('arihant_wishlist', []));
+  const [orders, setOrders] = useState<Order[]>(() => safeGetItem('arihant_orders', []));
+  const [reviews, setReviews] = useState<Review[]>(() => safeGetItem('arihant_reviews', []));
+  const [recentlyViewed, setRecentlyViewed] = useState<number[]>(() => safeGetItem('arihant_recent', []));
+  const [darkMode, setDarkMode] = useState(() => safeGetItem('arihant_darkmode', false));
 
   const [toast, setToast] = useState<string | null>(null);
 
-  useEffect(() => { localStorage.setItem('arihant_cart', JSON.stringify(cart)); }, [cart]);
-  useEffect(() => { localStorage.setItem('arihant_wishlist', JSON.stringify(wishlist)); }, [wishlist]);
-  useEffect(() => { localStorage.setItem('arihant_orders', JSON.stringify(orders)); }, [orders]);
-  useEffect(() => { localStorage.setItem('arihant_reviews', JSON.stringify(reviews)); }, [reviews]);
-  useEffect(() => { localStorage.setItem('arihant_recent', JSON.stringify(recentlyViewed)); }, [recentlyViewed]);
-  useEffect(() => { localStorage.setItem('arihant_darkmode', JSON.stringify(darkMode)); }, [darkMode]);
+  // Safe localStorage setter with error handling
+  const safeSetItem = (key: string, value: any) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.warn(`Failed to save ${key} to localStorage:`, error);
+    }
+  };
+
+  useEffect(() => { safeSetItem('arihant_cart', cart); }, [cart]);
+  useEffect(() => { safeSetItem('arihant_wishlist', wishlist); }, [wishlist]);
+  useEffect(() => { safeSetItem('arihant_orders', orders); }, [orders]);
+  useEffect(() => { safeSetItem('arihant_reviews', reviews); }, [reviews]);
+  useEffect(() => { safeSetItem('arihant_recent', recentlyViewed); }, [recentlyViewed]);
+  useEffect(() => { safeSetItem('arihant_darkmode', darkMode); }, [darkMode]);
+
+  // Cross-tab sync
+  useEffect(() => {
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'arihant_cart' && e.newValue) {
+        try {
+          setCart(JSON.parse(e.newValue));
+        } catch (error) {
+          console.warn('Failed to parse cart from storage:', error);
+        }
+      }
+      if (e.key === 'arihant_wishlist' && e.newValue) {
+        try {
+          setWishlist(JSON.parse(e.newValue));
+        } catch (error) {
+          console.warn('Failed to parse wishlist from storage:', error);
+        }
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
 
   const showToast = (message: string) => {
     setToast(message);
