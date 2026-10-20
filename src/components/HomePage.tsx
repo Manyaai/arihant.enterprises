@@ -2,6 +2,7 @@ import React from 'react';
 import { Route } from '../types';
 import { products } from '../data/products';
 import ProductCard from './ProductCard';
+import CarCompatibilityChecker from './CarCompatibilityChecker';
 
 interface HomePageProps {
   navigate: (route: Route) => void;
@@ -70,6 +71,9 @@ const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           </div>
         </div>
       </section>
+
+      {/* Car Compatibility Checker */}
+      <CarCompatibilityChecker navigate={navigate} />
 
       {/* Featured Products */}
       <section className="max-w-6xl mx-auto px-4 py-16">

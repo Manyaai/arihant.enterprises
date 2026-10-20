@@ -8,7 +8,7 @@ interface OrderSuccessPageProps {
 }
 
 const OrderSuccessPage: React.FC<OrderSuccessPageProps> = ({ orderId, navigate }) => {
-  const { orders } = useStore();
+  const { orders, showToast } = useStore();
   const order = orders.find(o => o.id === orderId);
 
   if (!order) {

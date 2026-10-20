@@ -3,6 +3,7 @@ import { useStore } from '../store/StoreContext';
 import { products, categories } from '../data/products';
 import { Route, Category } from '../types';
 import ProductCard from './ProductCard';
+import ProductComparison from './ProductComparison';
 
 interface ShopPageProps {
   navigate: (route: Route) => void;
@@ -167,6 +168,9 @@ const ShopPage: React.FC<ShopPageProps> = ({ navigate, initialCategory, initialS
             </button>
           </div>
         )}
+
+        {/* Product Comparison */}
+        <ProductComparison navigate={navigate} />
 
         {/* Recently Viewed */}
         {recentlyViewedProducts.length > 0 && (

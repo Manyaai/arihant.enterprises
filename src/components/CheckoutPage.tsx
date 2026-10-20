@@ -20,10 +20,13 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ navigate }) => {
     notes: ''
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [giftWrap, setGiftWrap] = useState(false);
+  const [giftMessage, setGiftMessage] = useState('');
 
   const shipping = cartTotal > 2000 ? 0 : 99;
   const gst = Math.round(cartTotal * 0.18);
-  const total = cartTotal + shipping + gst;
+  const giftWrapFee = giftWrap ? 99 : 0;
+  const total = cartTotal + shipping + gst + giftWrapFee;
 
   if (cart.length === 0) {
     return (
@@ -88,7 +91,9 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ navigate }) => {
       gst,
       total,
       paymentMethod: formData.paymentMethod,
-      notes: formData.notes || undefined
+      notes: formData.notes || undefined,
+      giftWrap: giftWrap || undefined,
+      giftMessage: giftMessage || undefined
     });
     
     navigate({ page: 'order-success', orderId });
@@ -169,6 +174,34 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ navigate }) => {
                   >
                     Continue to Payment
                   </button>
+                </div>
+              )}
+
+              {/* Gift Wrap Option */}
+              {step === 1 && (
+                <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 mt-4">
+                  <label className="flex items-start gap-3 cursor-pointer">
+                    <input 
+                      type="checkbox" 
+                      checked={giftWrap} 
+                      onChange={(e) => setGiftWrap(e.target.checked)} 
+                      className="mt-1 accent-[#8B6F47] w-5 h-5" 
+                    />
+                    <div className="flex-1">
+                      <p className="text-sm font-semibold text-gray-900 dark:text-white">🎁 Gift Wrapping</p>
+                      <p className="text-xs text-gray-500 mt-1">Beautiful gift wrap with ribbon and card. Perfect for surprises!</p>
+                      <p className="text-sm font-bold text-[#8B6F47] mt-2">+₹99</p>
+                    </div>
+                  </label>
+                  {giftWrap && (
+                    <textarea
+                      placeholder="Gift message (optional)"
+                      value={giftMessage}
+                      onChange={(e) => setGiftMessage(e.target.value)}
+                      rows={2}
+                      className="w-full mt-3 px-4 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-sm text-gray-800 dark:text-gray-200 placeholder-gray-400 focus:outline-none focus:border-[#8B6F47] resize-none"
+                    />
+                  )}
                 </div>
               )}
 
@@ -256,6 +289,12 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ navigate }) => {
                       {shipping === 0 ? 'FREE' : `₹${shipping}`}
                     </span>
                   </div>
+                  {giftWrap && (
+                    <div className="flex justify-between">
+                      <span className="text-gray-500 dark:text-gray-400">Gift Wrapping</span>
+                      <span className="text-gray-900 dark:text-white">₹{giftWrapFee.toLocaleString('en-IN')}</span>
+                    </div>
+                  )}
                   <div className="flex justify-between font-bold text-lg pt-2 border-t border-gray-200 dark:border-gray-700">
                     <span className="text-gray-900 dark:text-white">Total</span>
                     <span className="text-[#8B6F47]">₹{total.toLocaleString('en-IN')}</span>

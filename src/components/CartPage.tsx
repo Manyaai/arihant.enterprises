@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useStore } from '../store/StoreContext';
 import { Route } from '../types';
 import { products } from '../data/products';
@@ -8,11 +8,60 @@ interface CartPageProps {
   navigate: (route: Route) => void;
 }
 
+const PROMO_CODES: Record<string, { discount: number; type: 'percentage' | 'fixed'; minOrder: number }> = {
+  'WELCOME10': { discount: 10, type: 'percentage', minOrder: 1000 },
+  'SAVE500': { discount: 500, type: 'fixed', minOrder: 3000 },
+  'FIRST20': { discount: 20, type: 'percentage', minOrder: 2000 }
+};
+
 const CartPage: React.FC<CartPageProps> = ({ navigate }) => {
   const { cart, updateCartQuantity, removeFromCart, cartTotal, showToast } = useStore();
+  const [promoInput, setPromoInput] = useState('');
+  const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
+  const [promoError, setPromoError] = useState('');
+
   const shipping = cartTotal > 2000 ? 0 : 99;
   const gst = Math.round(cartTotal * 0.18);
-  const total = cartTotal + shipping + gst;
+  
+  const promoDiscount = appliedPromo ? (() => {
+    const promo = PROMO_CODES[appliedPromo];
+    if (!promo) return 0;
+    if (promo.type === 'percentage') {
+      return Math.round(cartTotal * promo.discount / 100);
+    }
+    return promo.discount;
+  })() : 0;
+  
+  const total = cartTotal + shipping + gst - promoDiscount;
+
+  const handleApplyPromo = () => {
+    const code = promoInput.trim().toUpperCase();
+    if (!code) {
+      setPromoError('Please enter a promo code');
+      return;
+    }
+    
+    const promo = PROMO_CODES[code];
+    if (!promo) {
+      setPromoError('Invalid promo code');
+      return;
+    }
+    
+    if (cartTotal < promo.minOrder) {
+      setPromoError(`Minimum order ₹${promo.minOrder.toLocaleString('en-IN')} required`);
+      return;
+    }
+    
+    setAppliedPromo(code);
+    setPromoError('');
+    setPromoInput('');
+    showToast(`Promo code applied! You saved ₹${promoDiscount.toLocaleString('en-IN')}`);
+  };
+
+  const handleRemovePromo = () => {
+    setAppliedPromo(null);
+    showToast('Promo code removed');
+  };
 
   if (cart.length === 0) {
     return (
@@ -98,6 +147,46 @@ const CartPage: React.FC<CartPageProps> = ({ navigate }) => {
           <div className="lg:col-span-1">
             <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 sticky top-24">
               <h2 className="text-xl font-bold text-gray-900 dark:text-white font-serif mb-4">Order Summary</h2>
+
+              {/* Promo Code */}
+              <div className="mb-4">
+                {appliedPromo ? (
+                  <div className="flex items-center justify-between bg-green-50 dark:bg-green-900/20 p-3 rounded-xl border border-green-200 dark:border-green-800">
+                    <div>
+                      <p className="text-xs text-green-700 dark:text-green-300 font-semibold">🎉 {appliedPromo} applied</p>
+                      <p className="text-xs text-green-600 dark:text-green-400">You saved ₹{promoDiscount.toLocaleString('en-IN')}</p>
+                    </div>
+                    <button
+                      onClick={handleRemovePromo}
+                      className="text-xs text-red-500 hover:text-red-700 font-semibold"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ) : (
+                  <div>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={promoInput}
+                        onChange={(e) => { setPromoInput(e.target.value.toUpperCase()); setPromoError(''); }}
+                        placeholder="Promo code"
+                        className="flex-1 px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-xs text-gray-800 dark:text-gray-200 placeholder-gray-400 focus:outline-none focus:border-[#8B6F47]"
+                      />
+                      <button
+                        onClick={handleApplyPromo}
+                        className="px-4 py-2 bg-gray-900 dark:bg-gray-600 text-white text-xs font-semibold rounded-lg hover:bg-gray-800 dark:hover:bg-gray-500 transition-colors"
+                      >
+                        Apply
+                      </button>
+                    </div>
+                    {promoError && (
+                      <p className="text-xs text-red-500 mt-1">{promoError}</p>
+                    )}
+                    <p className="text-[10px] text-gray-400 mt-1">Try: WELCOME10, SAVE500, FIRST20</p>
+                  </div>
+                )}
+              </div>
               
               <div className="space-y-3 mb-6">
                 <div className="flex justify-between text-sm">
@@ -114,6 +203,12 @@ const CartPage: React.FC<CartPageProps> = ({ navigate }) => {
                     {shipping === 0 ? 'FREE' : `₹${shipping}`}
                   </span>
                 </div>
+                {promoDiscount > 0 && (
+                  <div className="flex justify-between text-sm text-green-600">
+                    <span>Promo Discount</span>
+                    <span>-₹{promoDiscount.toLocaleString('en-IN')}</span>
+                  </div>
+                )}
                 <div className="border-t border-gray-200 dark:border-gray-700 pt-3 flex justify-between">
                   <span className="text-lg font-bold text-gray-900 dark:text-white">Total</span>
                   <span className="text-lg font-bold text-[#8B6F47]">₹{total.toLocaleString('en-IN')}</span>

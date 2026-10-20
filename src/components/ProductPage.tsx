@@ -3,6 +3,7 @@ import { useStore } from '../store/StoreContext';
 import { products } from '../data/products';
 import { Route } from '../types';
 import ProductCard from './ProductCard';
+import PincodeChecker from './PincodeChecker';
 
 interface ProductPageProps {
   productId: number;
@@ -16,6 +17,12 @@ const ProductPage: React.FC<ProductPageProps> = ({ productId, navigate }) => {
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [reviewData, setReviewData] = useState({ name: '', rating: 5, comment: '' });
   const [activeImage, setActiveImage] = useState(0);
+  const [showZoom, setShowZoom] = useState(false);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  const [showQA, setShowQA] = useState(false);
+  const [question, setQuestion] = useState('');
+  const [questions, setQuestions] = useState<Array<{id: string; question: string; answer?: string; date: string}>>([]);
 
   const product = products.find(p => p.id === productId);
   const userReviews = getProductReviews(productId);
@@ -85,6 +92,50 @@ const ProductPage: React.FC<ProductPageProps> = ({ productId, navigate }) => {
     showToast('Review submitted! Thank you.');
   };
 
+  // Touch handlers for swipe gestures
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+    
+    if (isLeftSwipe && activeImage < productImages.length - 1) {
+      setActiveImage(activeImage + 1);
+    }
+    if (isRightSwipe && activeImage > 0) {
+      setActiveImage(activeImage - 1);
+    }
+  };
+
+  // Keyboard handler for zoom modal
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && showZoom) {
+        setShowZoom(false);
+      }
+      if (showZoom) {
+        if (e.key === 'ArrowLeft' && activeImage > 0) {
+          setActiveImage(activeImage - 1);
+        }
+        if (e.key === 'ArrowRight' && activeImage < productImages.length - 1) {
+          setActiveImage(activeImage + 1);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showZoom, activeImage, productImages.length]);
+
   return (
     <div className="min-h-screen bg-[#FAF7F2] dark:bg-gray-900">
       <div className="max-w-6xl mx-auto px-4 py-8">
@@ -93,7 +144,13 @@ const ProductPage: React.FC<ProductPageProps> = ({ productId, navigate }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-6 sm:p-8">
             {/* Image Gallery */}
             <div className="relative">
-              <div className="aspect-square bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 rounded-2xl overflow-hidden mb-3">
+              <div 
+                className="aspect-square bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 rounded-2xl overflow-hidden mb-3 cursor-zoom-in"
+                onClick={() => setShowZoom(true)}
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+              >
                 <img src={productImages[activeImage]} alt={product.name} className="w-full h-full object-cover" />
               </div>
               {productImages.length > 1 && (
@@ -225,6 +282,9 @@ const ProductPage: React.FC<ProductPageProps> = ({ productId, navigate }) => {
 
               {/* Stock */}
               <p className="text-sm text-green-600 mt-4 font-semibold">✓ In stock — ships in 1-2 days</p>
+
+              {/* Pincode Checker */}
+              <PincodeChecker />
             </div>
           </div>
 
@@ -259,6 +319,51 @@ const ProductPage: React.FC<ProductPageProps> = ({ productId, navigate }) => {
                 </div>
               )}
             </div>
+
+            {/* Installation Guide */}
+            {product.installationGuide && (
+              <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 font-serif flex items-center gap-2">
+                  <svg className="w-5 h-5 text-[#8B6F47]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  Installation Guide
+                </h3>
+                <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-5 border border-blue-200 dark:border-blue-800">
+                  <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed mb-3">{product.installationGuide}</p>
+                  <div className="flex gap-4 text-xs">
+                    <span className="flex items-center gap-1 text-blue-700 dark:text-blue-300">
+                      <span>⏱</span> Takes ~10 minutes
+                    </span>
+                    <span className="flex items-center gap-1 text-green-700 dark:text-green-300">
+                      <span>✓</span> Difficulty: Easy
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Compatible Cars */}
+            {product.compatibleCars && product.compatibleCars.length > 0 && (
+              <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 font-serif flex items-center gap-2">
+                  <svg className="w-5 h-5 text-[#8B6F47]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Fits These Cars
+                </h3>
+                <div className="flex flex-wrap gap-2 mb-3">
+                  {product.compatibleCars.map((car, index) => (
+                    <span key={index} className="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-medium px-3 py-1.5 rounded-full">
+                      {car}
+                    </span>
+                  ))}
+                </div>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  Don't see your car? <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="text-[#8B6F47] hover:underline font-semibold">WhatsApp us</a> to confirm compatibility.
+                </p>
+              </div>
+            )}
           </div>
         </div>
 
@@ -343,6 +448,84 @@ const ProductPage: React.FC<ProductPageProps> = ({ productId, navigate }) => {
           )}
         </div>
 
+        {/* Q&A Section */}
+        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-700 mb-8">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white font-serif">Questions & Answers</h2>
+            <button
+              onClick={() => setShowQA(!showQA)}
+              className="bg-[#8B6F47] hover:bg-[#6B5437] text-white text-sm font-semibold px-4 py-2 rounded-full transition-colors"
+            >
+              Ask a Question
+            </button>
+          </div>
+
+          {showQA && (
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              if (question.trim()) {
+                setQuestions([...questions, {
+                  id: `q-${Date.now()}`,
+                  question: question.trim(),
+                  date: new Date().toISOString()
+                }]);
+                setQuestion('');
+                setShowQA(false);
+              }
+            }} className="mb-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
+              <textarea
+                placeholder="Type your question here..."
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                required
+                rows={3}
+                className="w-full px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg text-sm text-gray-800 dark:text-gray-200 placeholder-gray-400 focus:outline-none focus:border-[#8B6F47] resize-none"
+              />
+              <div className="flex gap-2 mt-2">
+                <button
+                  type="submit"
+                  className="bg-[#8B6F47] hover:bg-[#6B5437] text-white text-sm font-semibold px-6 py-2 rounded-full transition-colors"
+                >
+                  Submit Question
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowQA(false)}
+                  className="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-800 dark:text-gray-200 text-sm font-semibold px-6 py-2 rounded-full transition-colors"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
+
+          {questions.length > 0 ? (
+            <div className="space-y-4">
+              {questions.map(q => (
+                <div key={q.id} className="border-b border-gray-200 dark:border-gray-700 pb-4">
+                  <div className="flex items-start gap-2 mb-2">
+                    <span className="text-[#8B6F47] font-bold">Q:</span>
+                    <div className="flex-1">
+                      <p className="text-sm text-gray-900 dark:text-white">{q.question}</p>
+                      <p className="text-xs text-gray-500 mt-1">{new Date(q.date).toLocaleDateString()}</p>
+                    </div>
+                  </div>
+                  {q.answer ? (
+                    <div className="flex items-start gap-2 mt-2 ml-6">
+                      <span className="text-green-600 font-bold">A:</span>
+                      <p className="text-sm text-gray-700 dark:text-gray-300">{q.answer}</p>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-gray-500 ml-6 mt-1">Answer pending - we'll respond within 24 hours</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-gray-500 dark:text-gray-400 text-center py-8">No questions yet. Be the first to ask!</p>
+          )}
+        </div>
+
         {/* Related Products */}
         {relatedProducts.length > 0 && (
           <div>
@@ -359,6 +542,52 @@ const ProductPage: React.FC<ProductPageProps> = ({ productId, navigate }) => {
           </div>
         )}
       </div>
+
+      {/* Image Zoom Modal */}
+      {showZoom && (
+        <div 
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+          onClick={() => setShowZoom(false)}
+        >
+          <button
+            className="absolute top-4 right-4 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors"
+            onClick={() => setShowZoom(false)}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <img 
+            src={productImages[activeImage]} 
+            alt={product.name} 
+            className="max-w-full max-h-full object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+          {productImages.length > 1 && (
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+              <button
+                onClick={(e) => { e.stopPropagation(); setActiveImage(Math.max(0, activeImage - 1)); }}
+                disabled={activeImage === 0}
+                className="w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors disabled:opacity-30"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <span className="text-white text-sm self-center">{activeImage + 1}/{productImages.length}</span>
+              <button
+                onClick={(e) => { e.stopPropagation(); setActiveImage(Math.min(productImages.length - 1, activeImage + 1)); }}
+                disabled={activeImage === productImages.length - 1}
+                className="w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors disabled:opacity-30"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

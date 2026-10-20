@@ -40,6 +40,7 @@ export interface Order {
   promoDiscount?: number;
   promoCode?: string;
   giftWrap?: boolean;
+  giftMessage?: string;
   paymentMethod: 'cod' | 'upi';
   status: 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
   notes?: string;
