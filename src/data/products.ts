@@ -17,11 +17,11 @@ export const products: Product[] = [
       'Just wipe clean or rinse with water',
       'Available in Black, Beige & Grey'
     ],
-    image: 'https://image.qwenlm.ai/generated-images/bb3ed8a7-061b-4183-b5a3-2a05a48ddfd3/_result.png',
+    image: 'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=800&h=800&fit=crop',
     images: [
-      'https://image.qwenlm.ai/generated-images/bb3ed8a7-061b-4183-b5a3-2a05a48ddfd3/_result.png',
-      'https://image.qwenlm.ai/generated-images/bb3ed8a7-061b-4183-b5a3-2a05a48ddfd3/_result.png',
-      'https://image.qwenlm.ai/generated-images/bb3ed8a7-061b-4183-b5a3-2a05a48ddfd3/_result.png'
+      'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&h=800&fit=crop'
     ],
     rating: 4.7,
     reviews: 342,
@@ -94,7 +94,7 @@ export const products: Product[] = [
       'Doesn\'t get hot in summer',
       'Multiple colors available'
     ],
-    image: 'https://image.qwenlm.ai/generated-images/0f65861f-694c-433e-8ac1-036ee0aa68ab/_result.png',
+    image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=800&fit=crop',
     rating: 4.3,
     reviews: 156,
     inStock: true,
@@ -120,7 +120,7 @@ export const products: Product[] = [
       'Free storage bag included',
       'Available for all car sizes'
     ],
-    image: 'https://image.qwenlm.ai/generated-images/c32d3a81-410e-42db-9a9a-218f0a80f1bf/_result.png',
+    image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=800&fit=crop',
     rating: 4.6,
     reviews: 89,
     inStock: true,
@@ -147,7 +147,7 @@ export const products: Product[] = [
       'Adjustable intensity',
       'Great for gifting'
     ],
-    image: 'https://image.qwenlm.ai/generated-images/1bd89d1c-85af-48aa-84ed-6b2d1ac02293/_result.png',
+    image: 'https://images.unsplash.com/photo-1541316272398-a28e67686e82?w=800&h=800&fit=crop',
     rating: 4.2,
     reviews: 267,
     inStock: true,
@@ -173,7 +173,7 @@ export const products: Product[] = [
       'Easy install with hooks',
       '8 colour combos available'
     ],
-    image: 'https://image.qwenlm.ai/generated-images/f4046193-93bd-411a-8981-dbf1411fe7c0/_result.png',
+    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=800&fit=crop',
     rating: 4.5,
     reviews: 134,
     inStock: true,
@@ -199,7 +199,7 @@ export const products: Product[] = [
       'Easy one-hand operation',
       'Fits most car vents'
     ],
-    image: 'https://image.qwenlm.ai/generated-images/95fdbd9c-7a02-472f-9f0b-d2e113d71792/_result.png',
+    image: 'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=800&h=800&fit=crop',
     rating: 4.4,
     reviews: 189,
     inStock: true,
@@ -246,7 +246,7 @@ export const products: Product[] = [
       '16ft power cord',
       'Compact storage bag included'
     ],
-    image: 'https://image.qwenlm.ai/generated-images/16675301-68ae-4cb1-8d74-9ab0d23c69f3/_result.png',
+    image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&h=800&fit=crop',
     rating: 4.3,
     reviews: 156,
     inStock: true,
@@ -293,7 +293,7 @@ export const products: Product[] = [
       'G-sensor for accident detection',
       '32GB card included'
     ],
-    image: 'https://image.qwenlm.ai/generated-images/5ee24adf-fda0-4b1a-a749-a0a469f958c3/_result.png',
+    image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=800&fit=crop',
     rating: 4.7,
     reviews: 198,
     inStock: true,
@@ -480,7 +480,7 @@ export const products: Product[] = [
       'Washable & reusable',
       'Multiple colors'
     ],
-    image: 'https://image.qwenlm.ai/generated-images/f228310e-4c66-432a-8081-5e82133b97c3/_result.png',
+    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=800&fit=crop',
     rating: 4.6,
     reviews: 456,
     inStock: true,
@@ -526,7 +526,7 @@ export const products: Product[] = [
       'Quiet operation',
       'Filter replacement indicator'
     ],
-    image: 'https://image.qwenlm.ai/generated-images/f9ca2f1d-5db1-4874-ae4a-6d5849eacaac/_result.png',
+    image: 'https://images.unsplash.com/photo-1541316272398-a28e67686e82?w=800&h=800&fit=crop',
     rating: 4.7,
     reviews: 145,
     inStock: true,
