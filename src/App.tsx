@@ -37,6 +37,7 @@ const useRouter = () => {
     const hash = window.location.hash.slice(1) || 'home';
     const parts = hash.split('/');
     switch (parts[0]) {
+      case 'home': return { page: 'home' };
       case 'shop': return { page: 'shop', category: parts[1] };
       case 'product': return { page: 'product', id: parseInt(parts[1]) || 1 };
       case 'cart': return { page: 'cart' };
@@ -49,7 +50,7 @@ const useRouter = () => {
       case 'faq': return { page: 'faq' };
       case 'admin': return { page: 'admin' };
       case 'not-found': return { page: 'not-found' };
-      default: return { page: 'not-found' };
+      default: return { page: 'home' };
     }
   });
 
