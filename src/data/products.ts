@@ -17,11 +17,11 @@ export const products: Product[] = [
       'Just wipe clean or rinse with water',
       'Available in Black, Beige & Grey'
     ],
-    image: 'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/79cc5875-07ce-477e-8d48-eacd45f404bf/_result.png',
     images: [
-      'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=800&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&h=800&fit=crop'
+      'https://image.qwenlm.ai/generated-images/79cc5875-07ce-477e-8d48-eacd45f404bf/_result.png',
+      'https://image.qwenlm.ai/generated-images/79cc5875-07ce-477e-8d48-eacd45f404bf/_result.png',
+      'https://image.qwenlm.ai/generated-images/79cc5875-07ce-477e-8d48-eacd45f404bf/_result.png'
     ],
     rating: 4.7,
     reviews: 342,
@@ -67,7 +67,7 @@ export const products: Product[] = [
       'No smell, eco-friendly material',
       'Universal fit — trim to your car size'
     ],
-    image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/569c4f0b-974d-40d0-8ff0-0d4c56a65fc1/_result.png',
     rating: 4.5,
     reviews: 218,
     inStock: true,
@@ -94,7 +94,7 @@ export const products: Product[] = [
       'Doesn\'t get hot in summer',
       'Multiple colors available'
     ],
-    image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/c0ba9405-5124-4640-bd12-3ff641b79c4b/_result.png',
     rating: 4.3,
     reviews: 156,
     inStock: true,
@@ -120,7 +120,7 @@ export const products: Product[] = [
       'Free storage bag included',
       'Available for all car sizes'
     ],
-    image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/aed5d7ab-7d34-4d8a-b151-44954412e629/_result.png',
     rating: 4.6,
     reviews: 89,
     inStock: true,
@@ -147,7 +147,7 @@ export const products: Product[] = [
       'Adjustable intensity',
       'Great for gifting'
     ],
-    image: 'https://images.unsplash.com/photo-1541316272398-a28e67686e82?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/321d352c-2cdd-4c82-89b8-5333fbe88583/_result.png',
     rating: 4.2,
     reviews: 267,
     inStock: true,
@@ -173,7 +173,7 @@ export const products: Product[] = [
       'Easy install with hooks',
       '8 colour combos available'
     ],
-    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/06be0956-28f6-4cf0-8bfa-19b7045d14f9/_result.png',
     rating: 4.5,
     reviews: 134,
     inStock: true,
@@ -199,7 +199,7 @@ export const products: Product[] = [
       'Easy one-hand operation',
       'Fits most car vents'
     ],
-    image: 'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/a3e85a98-40e0-4a74-92cc-e08e556e4264/_result.png',
     rating: 4.4,
     reviews: 189,
     inStock: true,
@@ -223,7 +223,7 @@ export const products: Product[] = [
       'Comes in gift box',
       'Multiple colors available'
     ],
-    image: 'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/25fc5604-580f-4760-8974-5faa586d79ac/_result.png',
     rating: 4.6,
     reviews: 234,
     inStock: true,
@@ -246,7 +246,7 @@ export const products: Product[] = [
       '16ft power cord',
       'Compact storage bag included'
     ],
-    image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/198748bc-5209-464b-978a-fad949ec691d/_result.png',
     rating: 4.3,
     reviews: 156,
     inStock: true,
@@ -270,7 +270,7 @@ export const products: Product[] = [
       'Keeps car 20° cooler',
       'Storage pouch included'
     ],
-    image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/c51f6a70-7594-4f8f-999f-42d933a642c4/_result.png',
     rating: 4.5,
     reviews: 312,
     inStock: true,
@@ -293,7 +293,7 @@ export const products: Product[] = [
       'G-sensor for accident detection',
       '32GB card included'
     ],
-    image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/103183d8-2a5a-4a63-9b4c-bde327045337/_result.png',
     rating: 4.7,
     reviews: 198,
     inStock: true,
@@ -317,7 +317,7 @@ export const products: Product[] = [
       'Easy to install',
       'Compact design'
     ],
-    image: 'https://images.unsplash.com/photo-1541316272398-a28e67686e82?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/66424027-476c-418e-9732-2a29406bcf57/_result.png',
     rating: 4.2,
     reviews: 445,
     inStock: true,
@@ -340,7 +340,7 @@ export const products: Product[] = [
       'Fits 14.5" - 15" wheels',
       'Premium finish'
     ],
-    image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/eec71d78-ec54-4117-ab34-ee305bb38f42/_result.png',
     rating: 4.8,
     reviews: 167,
     inStock: true,
@@ -364,7 +364,7 @@ export const products: Product[] = [
       'Folds flat for storage',
       'Heavy-duty construction'
     ],
-    image: 'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/d009fdde-4840-4e90-a918-333dd9a33486/_result.png',
     rating: 4.4,
     reviews: 203,
     inStock: true,
@@ -387,7 +387,7 @@ export const products: Product[] = [
       'Universal fit',
       'Easy to install'
     ],
-    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/dad99353-53fd-49df-af6b-62f61c420a85/_result.png',
     rating: 4.3,
     reviews: 289,
     inStock: true,
@@ -410,7 +410,7 @@ export const products: Product[] = [
       'Easy DIY installation',
       'Accurate sensors'
     ],
-    image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/1ed2d41d-c2cf-44b1-a9c5-d84748777126/_result.png',
     rating: 4.6,
     reviews: 134,
     inStock: true,
@@ -434,7 +434,7 @@ export const products: Product[] = [
       'Ergonomic design',
       'Reduces neck strain'
     ],
-    image: 'https://images.unsplash.com/photo-1541316272398-a28e67686e82?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/ef549f46-4225-4971-b1bb-4e2f6ed214a7/_result.png',
     rating: 4.5,
     reviews: 267,
     inStock: true,
@@ -457,7 +457,7 @@ export const products: Product[] = [
       'LED charging indicator',
       'Overcharge protection'
     ],
-    image: 'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/487cccfb-dfaf-4d5d-b597-9f6ef3c48a16/_result.png',
     rating: 4.4,
     reviews: 378,
     inStock: true,
@@ -480,7 +480,7 @@ export const products: Product[] = [
       'Washable & reusable',
       'Multiple colors'
     ],
-    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/2ccdfd59-77d5-44a6-9375-a321d6bdc7db/_result.png',
     rating: 4.6,
     reviews: 456,
     inStock: true,
@@ -503,7 +503,7 @@ export const products: Product[] = [
       'Easy installation',
       'Sleek design'
     ],
-    image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/46e8762e-f6db-473e-ab70-a3e4f8e95c11/_result.png',
     rating: 4.5,
     reviews: 223,
     inStock: true,

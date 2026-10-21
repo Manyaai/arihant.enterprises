@@ -106,6 +106,31 @@ const OrderSuccessPage: React.FC<OrderSuccessPageProps> = ({ orderId, navigate }
             >
               📄 Download Invoice
             </button>
+            {(() => {
+              const orderAge = Date.now() - new Date(order.createdAt).getTime();
+              const canCancel = orderAge < 2 * 60 * 60 * 1000; // 2 hours in milliseconds
+              
+              if (!canCancel) return null;
+              
+              return (
+                <button
+                  onClick={() => {
+                    if (window.confirm('Are you sure you want to cancel this order? Cancellation is only allowed within 2 hours of placing the order.')) {
+                      const orders = JSON.parse(localStorage.getItem('arihant_orders') || '[]');
+                      const updatedOrders = orders.map((o: any) => 
+                        o.id === order.id ? { ...o, status: 'cancelled' } : o
+                      );
+                      localStorage.setItem('arihant_orders', JSON.stringify(updatedOrders));
+                      showToast('Order cancelled successfully.');
+                      navigate({ page: 'home' });
+                    }
+                  }}
+                  className="w-full bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/30 text-red-700 dark:text-red-400 font-semibold py-3 rounded-full transition-colors border border-red-200 dark:border-red-800"
+                >
+                  Cancel Order
+                </button>
+              );
+            })()}
             <button
               onClick={() => navigate({ page: 'shop' })}
               className="w-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-900 dark:text-white font-semibold py-3 rounded-full transition-colors"
