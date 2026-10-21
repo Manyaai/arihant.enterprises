@@ -16,6 +16,7 @@ import NewsletterPopup from './components/NewsletterPopup';
 import CookieConsent from './components/CookieConsent';
 import BackToTop from './components/BackToTop';
 import ErrorBoundary from './components/ErrorBoundary';
+import LanguageToggle from './components/LanguageToggle';
 
 // Lazy load less critical pages for better performance
 const TrackOrderPage = lazy(() => import('./components/TrackOrderPage'));
@@ -25,6 +26,13 @@ const ContactPage = lazy(() => import('./components/ContactPage'));
 const FAQPage = lazy(() => import('./components/FAQPage'));
 const AdminPanel = lazy(() => import('./components/AdminPanel'));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
+const AccountPage = lazy(() => import('./components/AccountPage'));
+const AccountOrdersPage = lazy(() => import('./components/AccountOrdersPage'));
+const AccountAddressesPage = lazy(() => import('./components/AccountAddressesPage'));
+const AccountLoyaltyPage = lazy(() => import('./components/AccountLoyaltyPage'));
+const AccountReferralPage = lazy(() => import('./components/AccountReferralPage'));
+const BlogPage = lazy(() => import('./components/BlogPage'));
+const BlogPostPage = lazy(() => import('./components/BlogPostPage'));
 
 // Loading fallback component
 const LoadingFallback = () => (
@@ -54,6 +62,13 @@ const useRouter = () => {
       case 'contact': return { page: 'contact' };
       case 'faq': return { page: 'faq' };
       case 'admin': return { page: 'admin' };
+      case 'account': return { page: 'account' };
+      case 'account-orders': return { page: 'account-orders' };
+      case 'account-addresses': return { page: 'account-addresses' };
+      case 'account-loyalty': return { page: 'account-loyalty' };
+      case 'account-referral': return { page: 'account-referral' };
+      case 'blog': return { page: 'blog' };
+      case 'blog-post': return { page: 'blog-post', id: parts[1] || '' };
       case 'not-found': return { page: 'not-found' };
       default: return { page: 'home' };
     }
@@ -73,6 +88,13 @@ const useRouter = () => {
       case 'contact': hash = '#contact'; break;
       case 'faq': hash = '#faq'; break;
       case 'admin': hash = '#admin'; break;
+      case 'account': hash = '#account'; break;
+      case 'account-orders': hash = '#account-orders'; break;
+      case 'account-addresses': hash = '#account-addresses'; break;
+      case 'account-loyalty': hash = '#account-loyalty'; break;
+      case 'account-referral': hash = '#account-referral'; break;
+      case 'blog': hash = '#blog'; break;
+      case 'blog-post': hash = `#blog-post/${newRoute.id}`; break;
       case 'not-found': hash = '#not-found'; break;
     }
     window.location.hash = hash;
@@ -130,6 +152,13 @@ const AppContent: React.FC = () => {
             {route.page === 'contact' && <ContactPage />}
             {route.page === 'faq' && <FAQPage />}
             {route.page === 'admin' && <AdminPanel navigate={navigate} />}
+            {route.page === 'account' && <AccountPage navigate={navigate} />}
+            {route.page === 'account-orders' && <AccountOrdersPage navigate={navigate} />}
+            {route.page === 'account-addresses' && <AccountAddressesPage navigate={navigate} />}
+            {route.page === 'account-loyalty' && <AccountLoyaltyPage navigate={navigate} />}
+            {route.page === 'account-referral' && <AccountReferralPage navigate={navigate} />}
+            {route.page === 'blog' && <BlogPage navigate={navigate} />}
+            {route.page === 'blog-post' && <BlogPostPage postId={route.id} navigate={navigate} />}
             {route.page === 'not-found' && <NotFoundPage navigate={navigate} />}
           </ErrorBoundary>
         </Suspense>

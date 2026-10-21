@@ -70,6 +70,7 @@ const Footer: React.FC<FooterProps> = ({ navigate }) => {
             <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-4">Help</h4>
             <ul className="space-y-2 text-sm">
               <li><button onClick={() => navigate({ page: 'track' })} className="hover:text-[#E8C9A0] transition-colors">Track Order</button></li>
+              <li><button onClick={() => navigate({ page: 'blog' })} className="hover:text-[#E8C9A0] transition-colors">Blog</button></li>
               <li><button onClick={() => navigate({ page: 'faq' })} className="hover:text-[#E8C9A0] transition-colors">FAQ</button></li>
               <li><button onClick={() => navigate({ page: 'contact' })} className="hover:text-[#E8C9A0] transition-colors">Contact Us</button></li>
               <li><button onClick={() => navigate({ page: 'about' })} className="hover:text-[#E8C9A0] transition-colors">About Us</button></li>

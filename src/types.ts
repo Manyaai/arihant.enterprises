@@ -65,6 +65,52 @@ export interface WishlistItem {
 
 export type Category = 'all' | 'car-mats' | 'steering-covers' | 'body-covers' | 'car-perfumes' | 'seat-covers' | 'accessories';
 
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  addresses: Address[];
+  loyaltyPoints: number;
+  referralCode: string;
+  referredBy?: string;
+  createdAt: string;
+}
+
+export interface Address {
+  id: string;
+  name: string;
+  phone: string;
+  address: string;
+  city: string;
+  pincode: string;
+  isDefault: boolean;
+}
+
+export interface LoyaltyTransaction {
+  id: string;
+  userId: string;
+  points: number;
+  type: 'earned' | 'redeemed' | 'referral';
+  description: string;
+  date: string;
+}
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  image: string;
+  author: string;
+  date: string;
+  category: string;
+  tags: string[];
+  readTime: number;
+}
+
+export type Language = 'en' | 'hi';
+
 export type Route =
   | { page: 'home' }
   | { page: 'shop'; category?: string; search?: string }
@@ -78,4 +124,11 @@ export type Route =
   | { page: 'contact' }
   | { page: 'faq' }
   | { page: 'admin' }
-  | { page: 'not-found' };
+  | { page: 'not-found' }
+  | { page: 'account' }
+  | { page: 'account-orders' }
+  | { page: 'account-addresses' }
+  | { page: 'account-loyalty' }
+  | { page: 'account-referral' }
+  | { page: 'blog' }
+  | { page: 'blog-post'; id: string };
