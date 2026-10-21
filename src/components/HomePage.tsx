@@ -15,6 +15,13 @@ const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-[#8B6F47] via-[#6B5437] to-[#4A3826] text-white overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
+          <img 
+            src="https://image.qwenlm.ai/generated-images/04d236f2-dd93-42e5-99fb-f537bd00db14/_result.png" 
+            alt="" 
+            className="w-full h-full object-cover"
+          />
+        </div>
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-10 w-72 h-72 bg-[#E8C9A0] rounded-full blur-3xl animate-drift"></div>
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#D4A574] rounded-full blur-3xl animate-float"></div>

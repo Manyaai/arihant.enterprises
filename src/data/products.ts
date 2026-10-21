@@ -526,7 +526,7 @@ export const products: Product[] = [
       'Quiet operation',
       'Filter replacement indicator'
     ],
-    image: 'https://images.unsplash.com/photo-1541316272398-a28e67686e82?w=800&h=800&fit=crop',
+    image: 'https://image.qwenlm.ai/generated-images/8e9eb0de-36b2-47cb-baa2-a45672316ff9/_result.png',
     rating: 4.7,
     reviews: 145,
     inStock: true,

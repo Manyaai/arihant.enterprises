@@ -8,15 +8,22 @@ const AboutPage: React.FC = () => {
         <p className="text-sm text-gray-500 mb-8">The story behind Arihant Enterprises</p>
 
         <div className="prose prose-sm max-w-none space-y-5 text-gray-700 dark:text-gray-300 leading-relaxed">
-          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-5">
-            <p className="text-sm text-[#8B6F47] font-medium mb-1">A note from the owner:</p>
-            <p className="text-sm text-gray-700 dark:text-gray-300 italic">
-              "I started this business in 2015 from a small shop in the market. My father was in the auto parts 
-              business and I grew up around cars. I noticed that most car accessory shops either sell cheap stuff 
-              that breaks in a month, or overpriced imported things that regular people can't afford. I wanted to 
-              find the middle ground — genuine quality at honest prices. That's still what we do today."
-            </p>
-            <p className="text-xs text-gray-500 mt-2">— Arihant, Founder</p>
+          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-5 flex gap-5 items-start">
+            <img 
+              src="https://image.qwenlm.ai/generated-images/8c224163-3a11-487c-8eac-9ac89586c4eb/_result.png" 
+              alt="Arihant, Founder" 
+              className="w-24 h-24 rounded-full object-cover flex-shrink-0 border-4 border-white dark:border-gray-700 shadow-lg"
+            />
+            <div>
+              <p className="text-sm text-[#8B6F47] font-medium mb-1">A note from the owner:</p>
+              <p className="text-sm text-gray-700 dark:text-gray-300 italic">
+                "I started this business in 2015 from a small shop in the market. My father was in the auto parts 
+                business and I grew up around cars. I noticed that most car accessory shops either sell cheap stuff 
+                that breaks in a month, or overpriced imported things that regular people can't afford. I wanted to 
+                find the middle ground — genuine quality at honest prices. That's still what we do today."
+              </p>
+              <p className="text-xs text-gray-500 mt-2">— Arihant, Founder</p>
+            </div>
           </div>
 
           <p>
