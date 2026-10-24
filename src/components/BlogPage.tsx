@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStore } from '../store/StoreContext';
 import { Route } from '../types';
+import ImageWithFallback from './ImageWithFallback';
 
 interface BlogPageProps {
   navigate: (route: Route) => void;
@@ -29,10 +30,12 @@ const BlogPage: React.FC<BlogPageProps> = ({ navigate }) => {
               className="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all cursor-pointer group"
             >
               <div className="h-48 overflow-hidden">
-                <img
+                <ImageWithFallback
                   src={post.image}
                   alt={post.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  fallbackIcon="📝"
+                  fallbackText={post.category}
                 />
               </div>
               <div className="p-6">

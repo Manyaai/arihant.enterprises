@@ -7,8 +7,14 @@ interface AccountPageProps {
 }
 
 const AccountPage: React.FC<AccountPageProps> = ({ navigate }) => {
-  const { user, login, register, logout, showToast } = useStore();
+  const { user, login, register, logout, updateUser, showToast } = useStore();
   const [isLogin, setIsLogin] = useState(true);
+  const [showEditProfile, setShowEditProfile] = useState(false);
+  const [editData, setEditData] = useState({
+    name: '',
+    email: '',
+    phone: ''
+  });
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -17,6 +23,17 @@ const AccountPage: React.FC<AccountPageProps> = ({ navigate }) => {
     confirmPassword: ''
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  // Initialize edit data when user is available
+  React.useEffect(() => {
+    if (user) {
+      setEditData({
+        name: user.name,
+        email: user.email,
+        phone: user.phone
+      });
+    }
+  }, [user]);
 
   if (user) {
     // Show account dashboard
@@ -40,7 +57,7 @@ const AccountPage: React.FC<AccountPageProps> = ({ navigate }) => {
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">Member since {new Date(user.createdAt).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</p>
               <button
-                onClick={() => navigate({ page: 'account' })}
+                onClick={() => setShowEditProfile(true)}
                 className="text-[#8B6F47] hover:underline text-sm font-semibold"
               >
                 Edit Profile →
@@ -103,6 +120,76 @@ const AccountPage: React.FC<AccountPageProps> = ({ navigate }) => {
               </div>
             </div>
           </div>
+
+          {/* Edit Profile Modal */}
+          {showEditProfile && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setShowEditProfile(false)}>
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-md w-full p-6" onClick={(e) => e.stopPropagation()}>
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-xl font-bold text-gray-900 dark:text-white font-serif">Edit Profile</h2>
+                  <button
+                    onClick={() => setShowEditProfile(false)}
+                    className="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <form onSubmit={(e) => {
+                  e.preventDefault();
+                  updateUser(editData);
+                  setShowEditProfile(false);
+                  showToast('Profile updated successfully!');
+                }} className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
+                    <input
+                      type="text"
+                      value={editData.name}
+                      onChange={(e) => setEditData({ ...editData, name: e.target.value })}
+                      required
+                      className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm text-gray-800 dark:text-gray-200 focus:outline-none focus:border-[#8B6F47]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                    <input
+                      type="email"
+                      value={editData.email}
+                      onChange={(e) => setEditData({ ...editData, email: e.target.value })}
+                      required
+                      className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm text-gray-800 dark:text-gray-200 focus:outline-none focus:border-[#8B6F47]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone</label>
+                    <input
+                      type="tel"
+                      value={editData.phone}
+                      onChange={(e) => setEditData({ ...editData, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })}
+                      required
+                      className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm text-gray-800 dark:text-gray-200 focus:outline-none focus:border-[#8B6F47]"
+                    />
+                  </div>
+                  <div className="flex gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setShowEditProfile(false)}
+                      className="flex-1 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-900 dark:text-white font-semibold py-3 rounded-xl transition-colors"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="flex-1 bg-[#8B6F47] hover:bg-[#6B5437] text-white font-bold py-3 rounded-xl transition-all"
+                    >
+                      Save Changes
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
 
           <div className="mt-8 text-center">
             <button

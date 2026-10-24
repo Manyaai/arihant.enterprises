@@ -10,6 +10,7 @@ interface BlogPostPageProps {
 const BlogPostPage: React.FC<BlogPostPageProps> = ({ postId, navigate }) => {
   const { getBlogPost } = useStore();
   const post = getBlogPost(postId);
+  const [imageError, setImageError] = React.useState(false);
 
   if (!post) {
     return (
@@ -40,11 +41,21 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ postId, navigate }) => {
 
         <article className="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700">
           <div className="h-64 sm:h-96 overflow-hidden">
-            <img
-              src={post.image}
-              alt={post.title}
-              className="w-full h-full object-cover"
-            />
+            {imageError ? (
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#E8C9A0] to-[#D4A574]">
+                <div className="text-center">
+                  <div className="text-6xl mb-2">📝</div>
+                  <p className="text-lg text-[#6B5437] font-semibold">{post.category}</p>
+                </div>
+              </div>
+            ) : (
+              <img
+                src={post.image}
+                alt={post.title}
+                className="w-full h-full object-cover"
+                onError={() => setImageError(true)}
+              />
+            )}
           </div>
 
           <div className="p-6 sm:p-8">

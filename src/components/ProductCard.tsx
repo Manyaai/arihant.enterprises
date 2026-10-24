@@ -10,12 +10,17 @@ interface ProductCardProps {
 const ProductCard: React.FC<ProductCardProps> = ({ product, onViewProduct }) => {
   const { addToCart, addToWishlist, isInWishlist } = useStore();
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
   const discount = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
     : 0;
 
   const handleView = () => {
     if (onViewProduct) onViewProduct(product.id);
+  };
+
+  const handleImageError = () => {
+    setImageError(true);
   };
 
   return (
@@ -25,16 +30,26 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onViewProduct }) => 
         className="relative h-56 bg-gradient-to-br from-[#F5EDE0] to-[#E8DCC8] overflow-hidden cursor-pointer"
         onClick={handleView}
       >
-        {!imageLoaded && (
+        {!imageLoaded && !imageError && (
           <div className="absolute inset-0 bg-[#F5EDE0] animate-pulse" />
         )}
-        <img 
-          src={product.image} 
-          alt={product.name}
-          className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
-          onLoad={() => setImageLoaded(true)}
-          loading="lazy"
-        />
+        {imageError ? (
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#E8C9A0] to-[#D4A574]">
+            <div className="text-center">
+              <div className="text-4xl mb-2">🚗</div>
+              <p className="text-xs text-[#6B5437] font-semibold">{product.name}</p>
+            </div>
+          </div>
+        ) : (
+          <img 
+            src={product.image} 
+            alt={product.name}
+            className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+            onLoad={() => setImageLoaded(true)}
+            onError={handleImageError}
+            loading="lazy"
+          />
+        )}
         {product.tag && (
           <div className="absolute top-3 left-3 bg-[#8B6F47] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg font-handwritten text-sm">
             {product.tag}

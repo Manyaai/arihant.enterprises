@@ -23,6 +23,7 @@ const ProductPage: React.FC<ProductPageProps> = ({ productId, navigate }) => {
   const [showQA, setShowQA] = useState(false);
   const [question, setQuestion] = useState('');
   const [questions, setQuestions] = useState<Array<{id: string; question: string; answer?: string; date: string}>>([]);
+  const [imageError, setImageError] = useState(false);
 
   const product = products.find(p => p.id === productId);
   const userReviews = getProductReviews(productId);
@@ -146,12 +147,26 @@ const ProductPage: React.FC<ProductPageProps> = ({ productId, navigate }) => {
             <div className="relative">
               <div 
                 className="aspect-square bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 rounded-2xl overflow-hidden mb-3 cursor-zoom-in"
-                onClick={() => setShowZoom(true)}
+                onClick={() => !imageError && setShowZoom(true)}
                 onTouchStart={handleTouchStart}
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
               >
-                <img src={productImages[activeImage]} alt={product.name} className="w-full h-full object-cover" />
+                {imageError ? (
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#E8C9A0] to-[#D4A574]">
+                    <div className="text-center">
+                      <div className="text-6xl mb-2">🚗</div>
+                      <p className="text-sm text-[#6B5437] font-semibold">{product.name}</p>
+                    </div>
+                  </div>
+                ) : (
+                  <img 
+                    src={productImages[activeImage]} 
+                    alt={product.name} 
+                    className="w-full h-full object-cover"
+                    onError={() => setImageError(true)}
+                  />
+                )}
               </div>
               {productImages.length > 1 && (
                 <div className="flex gap-2 overflow-x-auto pb-2">
@@ -557,12 +572,22 @@ const ProductPage: React.FC<ProductPageProps> = ({ productId, navigate }) => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
-          <img 
-            src={productImages[activeImage]} 
-            alt={product.name} 
-            className="max-w-full max-h-full object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
+          {imageError ? (
+            <div className="max-w-full max-h-full flex items-center justify-center bg-gradient-to-br from-[#E8C9A0] to-[#D4A574] rounded-2xl p-8">
+              <div className="text-center">
+                <div className="text-8xl mb-4">🚗</div>
+                <p className="text-xl text-[#6B5437] font-semibold">{product.name}</p>
+              </div>
+            </div>
+          ) : (
+            <img 
+              src={productImages[activeImage]} 
+              alt={product.name} 
+              className="max-w-full max-h-full object-contain"
+              onClick={(e) => e.stopPropagation()}
+              onError={() => setImageError(true)}
+            />
+          )}
           {productImages.length > 1 && (
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
               <button
