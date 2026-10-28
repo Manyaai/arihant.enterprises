@@ -38,6 +38,7 @@ interface StoreContextType {
   setDefaultAddress: (addressId: string) => void;
   addLoyaltyPoints: (points: number, type: LoyaltyTransaction['type'], description: string) => void;
   redeemLoyaltyPoints: (points: number) => boolean;
+  updateOrderStatus: (orderId: string, status: Order['status']) => void;
   setLanguage: (lang: Language) => void;
   t: (key: string) => string;
   getBlogPost: (id: string) => BlogPost | undefined;
@@ -63,6 +64,15 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     } catch (error) {
       console.warn(`Failed to load ${key} from localStorage:`, error);
       return defaultValue;
+    }
+  };
+
+  // Safe localStorage setter with error handling - DEFINED BEFORE USE
+  const safeSetItem = (key: string, value: any) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.warn(`Failed to save ${key} to localStorage:`, error);
     }
   };
 
@@ -203,21 +213,21 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     safeSetItem('arihant_language', lang);
   };
 
-  // Safe localStorage setter with error handling
-  const safeSetItem = (key: string, value: any) => {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (error) {
-      console.warn(`Failed to save ${key} to localStorage:`, error);
-    }
-  };
-
   useEffect(() => { safeSetItem('arihant_cart', cart); }, [cart]);
   useEffect(() => { safeSetItem('arihant_wishlist', wishlist); }, [wishlist]);
   useEffect(() => { safeSetItem('arihant_orders', orders); }, [orders]);
   useEffect(() => { safeSetItem('arihant_reviews', reviews); }, [reviews]);
   useEffect(() => { safeSetItem('arihant_recent', recentlyViewed); }, [recentlyViewed]);
   useEffect(() => { safeSetItem('arihant_darkmode', darkMode); }, [darkMode]);
+
+  // Apply dark mode class to <html> element for Tailwind dark: variants
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [darkMode]);
 
   // Cross-tab sync
   useEffect(() => {
@@ -439,8 +449,9 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       date: new Date().toISOString()
     };
     
-    setLoyaltyTransactions(prev => [transaction, ...prev]);
-    safeSetItem('arihant_loyalty', [transaction, ...loyaltyTransactions]);
+    const newTransactions = [transaction, ...loyaltyTransactions];
+    setLoyaltyTransactions(newTransactions);
+    safeSetItem('arihant_loyalty', newTransactions);
     
     const updated = { ...user, loyaltyPoints: user.loyaltyPoints + points };
     setUser(updated);
@@ -453,11 +464,25 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       return false;
     }
     
+    // Only add the transaction record - don't double-deduct
+    const transaction: LoyaltyTransaction = {
+      id: `LOY${Date.now()}`,
+      userId: user.id,
+      points: -points,
+      type: 'redeemed',
+      description: 'Points redeemed',
+      date: new Date().toISOString()
+    };
+    
+    const newTransactions = [transaction, ...loyaltyTransactions];
+    setLoyaltyTransactions(newTransactions);
+    safeSetItem('arihant_loyalty', newTransactions);
+    
+    // Update user points (only deduct once)
     const updated = { ...user, loyaltyPoints: user.loyaltyPoints - points };
     setUser(updated);
     safeSetItem('arihant_user', updated);
     
-    addLoyaltyPoints(-points, 'redeemed', 'Points redeemed');
     showToast(`${points} points redeemed successfully`);
     return true;
   };
@@ -487,6 +512,12 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   // Save loyalty transactions
   useEffect(() => { safeSetItem('arihant_loyalty', loyaltyTransactions); }, [loyaltyTransactions]);
 
+  // Update order status (admin function)
+  const updateOrderStatus = (orderId: string, status: Order['status']) => {
+    setOrders(prev => prev.map(o => o.id === orderId ? { ...o, status } : o));
+    showToast(`Order #${orderId} updated to ${status}`);
+  };
+
   const cartTotal = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -500,7 +531,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       addToRecentlyViewed, toggleDarkMode, showToast,
       login, register, logout, updateUser,
       addAddress, removeAddress, setDefaultAddress,
-      addLoyaltyPoints, redeemLoyaltyPoints,
+      addLoyaltyPoints, redeemLoyaltyPoints, updateOrderStatus,
       setLanguage, t, getBlogPost, getRecommendedProducts,
       cartTotal, cartCount
     }}>

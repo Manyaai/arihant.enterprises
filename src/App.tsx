@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { StoreProvider, useStore } from './store/StoreContext';
 import { Route } from './types';
 import Header from './components/Header';
@@ -44,63 +44,96 @@ const LoadingFallback = () => (
   </div>
 );
 
+// Parse hash into Route
+const parseHash = (): Route => {
+  const hash = window.location.hash.slice(1) || 'home';
+  const parts = hash.split('/');
+  switch (parts[0]) {
+    case 'home': return { page: 'home' };
+    case 'shop': {
+      const category = parts[1] && parts[1] !== 'search' ? parts[1] : undefined;
+      // Handle search: #shop/search/query
+      if (parts[1] === 'search' && parts[2]) {
+        return { page: 'shop', search: decodeURIComponent(parts[2]) };
+      }
+      return { page: 'shop', category };
+    }
+    case 'product': return { page: 'product', id: parseInt(parts[1]) || 1 };
+    case 'cart': return { page: 'cart' };
+    case 'checkout': return { page: 'checkout' };
+    case 'order-success': return { page: 'order-success', orderId: parts[1] || '' };
+    case 'track': return { page: 'track' };
+    case 'wishlist': return { page: 'wishlist' };
+    case 'about': return { page: 'about' };
+    case 'contact': return { page: 'contact' };
+    case 'faq': return { page: 'faq' };
+    case 'admin': return { page: 'admin' };
+    case 'account': return { page: 'account' };
+    case 'account-orders': return { page: 'account-orders' };
+    case 'account-addresses': return { page: 'account-addresses' };
+    case 'account-loyalty': return { page: 'account-loyalty' };
+    case 'account-referral': return { page: 'account-referral' };
+    case 'blog': return { page: 'blog' };
+    case 'blog-post': return { page: 'blog-post', id: parts[1] || '' };
+    case 'not-found': return { page: 'not-found' };
+    default: return { page: 'home' };
+  }
+};
+
+// Convert Route to hash string
+const routeToHash = (route: Route): string => {
+  switch (route.page) {
+    case 'home': return '#home';
+    case 'shop': {
+      if (route.search) return `#shop/search/${encodeURIComponent(route.search)}`;
+      if (route.category) return `#shop/${route.category}`;
+      return '#shop';
+    }
+    case 'product': return `#product/${route.id}`;
+    case 'cart': return '#cart';
+    case 'checkout': return '#checkout';
+    case 'order-success': return `#order-success/${route.orderId}`;
+    case 'track': return '#track';
+    case 'wishlist': return '#wishlist';
+    case 'about': return '#about';
+    case 'contact': return '#contact';
+    case 'faq': return '#faq';
+    case 'admin': return '#admin';
+    case 'account': return '#account';
+    case 'account-orders': return '#account-orders';
+    case 'account-addresses': return '#account-addresses';
+    case 'account-loyalty': return '#account-loyalty';
+    case 'account-referral': return '#account-referral';
+    case 'blog': return '#blog';
+    case 'blog-post': return `#blog-post/${route.id}`;
+    case 'not-found': return '#not-found';
+    default: return '#home';
+  }
+};
+
 // Router Hook
 const useRouter = () => {
-  const [route, setRoute] = useState<Route>(() => {
-    const hash = window.location.hash.slice(1) || 'home';
-    const parts = hash.split('/');
-    switch (parts[0]) {
-      case 'home': return { page: 'home' };
-      case 'shop': return { page: 'shop', category: parts[1] };
-      case 'product': return { page: 'product', id: parseInt(parts[1]) || 1 };
-      case 'cart': return { page: 'cart' };
-      case 'checkout': return { page: 'checkout' };
-      case 'order-success': return { page: 'order-success', orderId: parts[1] || '' };
-      case 'track': return { page: 'track' };
-      case 'wishlist': return { page: 'wishlist' };
-      case 'about': return { page: 'about' };
-      case 'contact': return { page: 'contact' };
-      case 'faq': return { page: 'faq' };
-      case 'admin': return { page: 'admin' };
-      case 'account': return { page: 'account' };
-      case 'account-orders': return { page: 'account-orders' };
-      case 'account-addresses': return { page: 'account-addresses' };
-      case 'account-loyalty': return { page: 'account-loyalty' };
-      case 'account-referral': return { page: 'account-referral' };
-      case 'blog': return { page: 'blog' };
-      case 'blog-post': return { page: 'blog-post', id: parts[1] || '' };
-      case 'not-found': return { page: 'not-found' };
-      default: return { page: 'home' };
-    }
-  });
+  const [route, setRoute] = useState<Route>(parseHash);
 
-  const navigate = (newRoute: Route) => {
-    let hash = '#home';
-    switch (newRoute.page) {
-      case 'shop': hash = newRoute.category ? `#shop/${newRoute.category}` : '#shop'; break;
-      case 'product': hash = `#product/${newRoute.id}`; break;
-      case 'cart': hash = '#cart'; break;
-      case 'checkout': hash = '#checkout'; break;
-      case 'order-success': hash = `#order-success/${newRoute.orderId}`; break;
-      case 'track': hash = '#track'; break;
-      case 'wishlist': hash = '#wishlist'; break;
-      case 'about': hash = '#about'; break;
-      case 'contact': hash = '#contact'; break;
-      case 'faq': hash = '#faq'; break;
-      case 'admin': hash = '#admin'; break;
-      case 'account': hash = '#account'; break;
-      case 'account-orders': hash = '#account-orders'; break;
-      case 'account-addresses': hash = '#account-addresses'; break;
-      case 'account-loyalty': hash = '#account-loyalty'; break;
-      case 'account-referral': hash = '#account-referral'; break;
-      case 'blog': hash = '#blog'; break;
-      case 'blog-post': hash = `#blog-post/${newRoute.id}`; break;
-      case 'not-found': hash = '#not-found'; break;
+  // Listen for hash changes (browser back/forward, manual URL changes)
+  useEffect(() => {
+    const handleHashChange = () => {
+      setRoute(parseHash());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const navigate = useCallback((newRoute: Route) => {
+    const hash = routeToHash(newRoute);
+    // Only update if hash actually changes to avoid unnecessary re-renders
+    if (window.location.hash !== hash) {
+      window.location.hash = hash;
     }
-    window.location.hash = hash;
     setRoute(newRoute);
     window.scrollTo(0, 0);
-  };
+  }, []);
 
   return { route, navigate };
 };

@@ -45,8 +45,8 @@ const ProductPage: React.FC<ProductPageProps> = ({ productId, navigate }) => {
   const productImages = product?.images || [product?.image || ''];
 
   useEffect(() => {
-    if (product) addToRecentlyViewed(product.id);
-  }, [productId]);
+    if (productId) addToRecentlyViewed(productId);
+  }, [productId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!product) {
     return (

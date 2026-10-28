@@ -128,7 +128,7 @@ const Footer: React.FC<FooterProps> = ({ navigate }) => {
         <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-xs text-[#6B5437]">© 2025 Arihant Enterprises. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <a href="#admin" className="text-xs text-[#6B5437] hover:text-[#E8C9A0] transition-colors">Staff Login</a>
+            <button onClick={() => navigate({ page: 'admin' })} className="text-xs text-[#6B5437] hover:text-[#E8C9A0] transition-colors">Staff Login</button>
             <p className="text-xs text-[#6B5437]">Made with ❤️ in India</p>
           </div>
         </div>

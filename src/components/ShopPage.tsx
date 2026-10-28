@@ -18,6 +18,19 @@ const ShopPage: React.FC<ShopPageProps> = ({ navigate, initialCategory, initialS
   const [sortBy, setSortBy] = useState('popular');
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 10000]);
 
+  // Update search and category when props change (e.g., from header search)
+  React.useEffect(() => {
+    if (initialSearch !== undefined) {
+      setSearchQuery(initialSearch || '');
+    }
+  }, [initialSearch]);
+
+  React.useEffect(() => {
+    if (initialCategory !== undefined) {
+      setSelectedCategory((initialCategory as Category) || 'all');
+    }
+  }, [initialCategory]);
+
   const filteredProducts = useMemo(() => {
     let filtered = products.filter(product => {
       const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||

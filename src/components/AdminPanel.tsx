@@ -7,7 +7,7 @@ interface AdminPanelProps {
 }
 
 const AdminPanel: React.FC<AdminPanelProps> = ({ navigate }) => {
-  const { orders } = useStore();
+  const { orders, updateOrderStatus } = useStore();
   const [authenticated, setAuthenticated] = useState(false);
   const [pin, setPin] = useState('');
   const [selectedOrder, setSelectedOrder] = useState<typeof orders[0] | null>(null);
@@ -291,6 +291,29 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ navigate }) => {
                 <span className="font-medium text-gray-800 dark:text-white">
                   {selectedOrder.paymentMethod === 'cod' ? '💵 Cash on Delivery' : '📱 UPI / Online'}
                 </span>
+              </div>
+
+              {/* Update Status */}
+              <div>
+                <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Update Status</h4>
+                <div className="flex flex-wrap gap-2">
+                  {(['confirmed', 'processing', 'shipped', 'delivered', 'cancelled'] as const).map(status => (
+                    <button
+                      key={status}
+                      onClick={() => {
+                        updateOrderStatus(selectedOrder.id, status);
+                        setSelectedOrder({ ...selectedOrder, status });
+                      }}
+                      className={`text-xs px-3 py-1.5 rounded-full font-semibold transition-colors ${
+                        selectedOrder.status === status
+                          ? 'bg-[#8B6F47] text-white'
+                          : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                      }`}
+                    >
+                      {status.charAt(0).toUpperCase() + status.slice(1)}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

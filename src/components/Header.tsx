@@ -31,6 +31,11 @@ const Header: React.FC<HeaderProps> = ({ navigate, currentRoute }) => {
     }
   };
 
+  // Close mobile menu when route changes
+  React.useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [currentRoute]);
+
   const isActive = (page: string) => currentRoute.page === page;
 
   return (

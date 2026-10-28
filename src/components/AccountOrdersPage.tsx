@@ -14,7 +14,11 @@ const AccountOrdersPage: React.FC<AccountOrdersPageProps> = ({ navigate }) => {
     return null;
   }
 
-  const userOrders = orders.filter(o => o.customer.email === user.email);
+  // Filter orders by phone number (more reliable than email since email is optional)
+  const userOrders = orders.filter(o => 
+    o.customer.phone === user.phone || 
+    (o.customer.email && o.customer.email === user.email)
+  );
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] dark:bg-gray-900">

@@ -52,10 +52,15 @@ const CartPage: React.FC<CartPageProps> = ({ navigate }) => {
       return;
     }
     
+    // Calculate the actual discount for the toast message
+    const discountAmount = promo.type === 'percentage'
+      ? Math.round(cartTotal * promo.discount / 100)
+      : promo.discount;
+    
     setAppliedPromo(code);
     setPromoError('');
     setPromoInput('');
-    showToast(`Promo code applied! You saved ₹${promoDiscount.toLocaleString('en-IN')}`);
+    showToast(`Promo code applied! You saved ₹${discountAmount.toLocaleString('en-IN')}`);
   };
 
   const handleRemovePromo = () => {
