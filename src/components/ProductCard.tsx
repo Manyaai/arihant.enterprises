@@ -24,20 +24,20 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onViewProduct }) => 
   };
 
   return (
-    <div className="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 border-2 border-[#E8C9A0] dark:border-gray-700">
+    <div className="group bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700">
       {/* Image */}
       <div 
-        className="relative h-56 bg-gradient-to-br from-[#F5EDE0] to-[#E8DCC8] overflow-hidden cursor-pointer"
+        className="relative h-52 bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-700 dark:to-slate-800 overflow-hidden cursor-pointer"
         onClick={handleView}
       >
         {!imageLoaded && !imageError && (
-          <div className="absolute inset-0 bg-[#F5EDE0] animate-pulse" />
+          <div className="absolute inset-0 bg-slate-100 dark:bg-slate-700 animate-pulse" />
         )}
         {imageError ? (
-          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#E8C9A0] to-[#D4A574]">
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100 dark:from-slate-700 dark:to-slate-800">
             <div className="text-center">
               <div className="text-4xl mb-2">🚗</div>
-              <p className="text-xs text-[#6B5437] font-semibold">{product.name}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-semibold">{product.name}</p>
             </div>
           </div>
         ) : (
@@ -51,23 +51,23 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onViewProduct }) => 
           />
         )}
         {product.tag && (
-          <div className="absolute top-3 left-3 bg-[#8B6F47] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg font-handwritten text-sm">
+          <div className="absolute top-3 left-3 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm uppercase tracking-wide">
             {product.tag}
           </div>
         )}
         {discount > 0 && (
-          <div className="absolute top-3 right-3 bg-[#D4A574] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg transform rotate-3">
-            {discount}% OFF
+          <div className="absolute top-3 right-3 bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow-sm">
+            -{discount}%
           </div>
         )}
         {/* Wishlist button */}
         <button
           onClick={(e) => { e.stopPropagation(); addToWishlist(product.id); }}
-          className="absolute bottom-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-all border-2 border-[#E8C9A0] dark:border-gray-700"
+          className="absolute bottom-3 right-3 w-9 h-9 bg-white dark:bg-slate-800 rounded-lg flex items-center justify-center shadow-md hover:scale-110 transition-all border border-slate-200 dark:border-slate-700"
           aria-label={isInWishlist(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
         >
           <svg 
-            className={`w-5 h-5 ${isInWishlist(product.id) ? 'text-red-500 fill-red-500' : 'text-[#6B5437] dark:text-gray-400'}`} 
+            className={`w-4 h-4 ${isInWishlist(product.id) ? 'text-red-500 fill-red-500' : 'text-slate-400'}`} 
             fill={isInWishlist(product.id) ? 'currentColor' : 'none'} 
             stroke="currentColor" 
             viewBox="0 0 24 24"
@@ -78,10 +78,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onViewProduct }) => 
       </div>
 
       {/* Content */}
-      <div className="p-5">
-        <p className="text-[10px] text-[#8B6F47] dark:text-[#E8C9A0] font-semibold uppercase tracking-widest mb-1.5">{product.brand}</p>
+      <div className="p-4">
+        <p className="text-[10px] text-blue-600 dark:text-blue-400 font-bold uppercase tracking-wider mb-1">{product.brand}</p>
         <h3 
-          className="text-base font-bold text-[#2C1810] dark:text-white mb-2 line-clamp-2 cursor-pointer hover:text-[#8B6F47] transition-colors leading-snug font-serif"
+          className="text-sm font-bold text-slate-900 dark:text-white mb-2 line-clamp-2 cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 transition-colors leading-snug"
           onClick={handleView}
         >
           {product.name}
@@ -90,24 +90,24 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onViewProduct }) => 
         <div className="flex items-center gap-1.5 mb-3">
           <div className="flex">
             {[...Array(5)].map((_, i) => (
-              <span key={i} className={`text-xs ${i < Math.floor(product.rating) ? 'text-[#8B6F47]' : 'text-gray-300'}`}>★</span>
+              <span key={i} className={`text-xs ${i < Math.floor(product.rating) ? 'text-blue-500' : 'text-slate-200 dark:text-slate-600'}`}>★</span>
             ))}
           </div>
-          <span className="text-xs text-[#6B5437] dark:text-gray-400">({product.reviews})</span>
+          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">({product.reviews})</span>
         </div>
 
-        <div className="flex items-end justify-between pt-2 border-t border-[#E8C9A0] dark:border-gray-700">
+        <div className="flex items-end justify-between pt-3 border-t border-slate-100 dark:border-slate-700">
           <div>
-            <span className="text-2xl font-bold text-[#8B6F47]">₹{product.price.toLocaleString('en-IN')}</span>
+            <span className="text-lg font-extrabold text-slate-900 dark:text-white">₹{product.price.toLocaleString('en-IN')}</span>
             {product.originalPrice && (
-              <span className="text-xs text-gray-400 line-through ml-2">₹{product.originalPrice.toLocaleString('en-IN')}</span>
+              <span className="text-xs text-slate-400 line-through ml-2">₹{product.originalPrice.toLocaleString('en-IN')}</span>
             )}
           </div>
           <button
             onClick={() => addToCart(product)}
-            className="bg-[#8B6F47] hover:bg-[#6B5437] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-all hover:scale-105 shadow-md"
+            className="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold px-3 py-2 rounded-lg transition-all hover:scale-105 shadow-sm"
           >
-            Add to Cart
+            Add
           </button>
         </div>
       </div>
