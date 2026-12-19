@@ -32,9 +32,9 @@ const PincodeChecker: React.FC = () => {
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 mt-4">
-      <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-        <svg className="w-4 h-4 text-[#8B6F47]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div className="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 mt-4">
+      <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+        <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
@@ -48,12 +48,12 @@ const PincodeChecker: React.FC = () => {
           onChange={(e) => { setPincode(e.target.value.replace(/\D/g, '').slice(0, 6)); setError(''); setResult(null); }}
           placeholder="Enter PIN code"
           maxLength={6}
-          className="flex-1 px-4 py-2.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm text-gray-800 dark:text-gray-200 placeholder-gray-400 focus:outline-none focus:border-[#8B6F47] transition-colors"
+          className="flex-1 px-4 py-2.5 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
         />
         <button
           type="submit"
           disabled={loading || pincode.length !== 6}
-          className="px-5 py-2.5 bg-[#8B6F47] hover:bg-[#6B5437] text-white text-sm font-semibold rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
             <span className="flex items-center gap-1">
@@ -70,7 +70,7 @@ const PincodeChecker: React.FC = () => {
         <div className="mt-3 space-y-1.5 animate-slide-up">
           <div className="flex items-center gap-2 text-sm">
             <span className="text-green-600">✓</span>
-            <span className="text-gray-700 dark:text-gray-300">
+            <span className="text-slate-700 dark:text-slate-300">
               Delivery by <strong>{result.deliveryDate}</strong>
             </span>
           </div>
@@ -78,11 +78,11 @@ const PincodeChecker: React.FC = () => {
             <>
               <div className="flex items-center gap-2 text-sm">
                 <span className="text-green-600">✓</span>
-                <span className="text-gray-700 dark:text-gray-300">COD available</span>
+                <span className="text-slate-700 dark:text-slate-300">COD available</span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <span className="text-blue-600">⚡</span>
-                <span className="text-gray-700 dark:text-gray-300">Express delivery available</span>
+                <span className="text-slate-700 dark:text-slate-300">Express delivery available</span>
               </div>
             </>
           )}
